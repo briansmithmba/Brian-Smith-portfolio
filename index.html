@@ -1708,25 +1708,25 @@ body > .location-popover.is-map-sequencing .downtown-marker b {
 
   /* v2.0: keep all three hero controls equal while protecting the longest
      label from browser-specific font-metric differences. */
-  main[data-final-version="2.2"] .hero-actions {
+  main[data-final-version="2.3"] .hero-actions {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.22fr) !important;
     width: min(100%, 840px) !important;
     max-width: 840px !important;
   }
-  main[data-final-version="2.2"] .hero-actions > :is(.button.primary,.resume-download),
-  main[data-final-version="2.2"] .hero-actions .location-trigger {
+  main[data-final-version="2.3"] .hero-actions > :is(.button.primary,.resume-download),
+  main[data-final-version="2.3"] .hero-actions .location-trigger {
     padding-inline: 10px !important;
     font-size: 9.5px !important;
     letter-spacing: .06em !important;
   }
-  main[data-final-version="2.2"] .hero-actions .location-trigger b,
-  main[data-final-version="2.2"] .hero .hero-actions > a.button.primary,
-  main[data-final-version="2.2"] .hero .hero-actions > a.resume-download {
+  main[data-final-version="2.3"] .hero-actions .location-trigger b,
+  main[data-final-version="2.3"] .hero .hero-actions > a.button.primary,
+  main[data-final-version="2.3"] .hero .hero-actions > a.resume-download {
     font-size: 9.5px !important;
     letter-spacing: .06em !important;
   }
-  main[data-final-version="2.2"] .hero .hero-actions > a.button.primary > span,
-  main[data-final-version="2.2"] .hero .hero-actions > a.resume-download > span {
+  main[data-final-version="2.3"] .hero .hero-actions > a.button.primary > span,
+  main[data-final-version="2.3"] .hero .hero-actions > a.resume-download > span {
     margin-left: 8px !important;
   }
 }
@@ -2079,9 +2079,58 @@ main[data-release-version="1.20"] .delivery-approach-grid summary h3 em,
 <style>:is([id*='google_ads_iframe'],[id*='taboola-'],.taboolaHeight,.taboola-placeholder,#top-ad,#credential_picker_container,#credentials-picker-container,#credential_picker_iframe,#onetap_google_intermediate_iframe,[id*='google-one-tap-iframe'],#google-one-tap-popup-container,.google-one-tap__module,.google-one-tap-modal-div,.adthrive-auto-injected-player-container,.adthrive[id^="cls-video-container"]:has(.adthrive-auto-injected-player-container),#amp_floatingAdDiv,#ez-content-blocker-container) {display:none!important;min-height:0!important;height:0!important;}</style><style>
 .hero-availability.system-availability{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;column-gap:10px!important;row-gap:5px!important;text-align:center!important}.hero-availability .incoming-status{flex-basis:100%;font-size:11px;letter-spacing:.08em;line-height:1.4}
 </style>
+<style>
+  .mobile-incoming-role { display: none; }
+  @media (max-width: 680px) and (orientation: portrait) {
+    main[data-final-version="2.3"] .site-header .wordmark small {
+      white-space: nowrap;
+      font-size: clamp(7px, 2.15vw, 9px) !important;
+      letter-spacing: .075em !important;
+    }
+    main[data-final-version="2.3"] .hero {
+      min-height: 0 !important;
+      row-gap: 0;
+      padding-top: 42px !important;
+      padding-bottom: 24px !important;
+    }
+    main[data-final-version="2.3"] .hero-system:not(:has(.hero-visual, .location-control)) {
+      display: none !important;
+    }
+    .hero-copy > .mobile-incoming-role {
+      display: grid; gap: 3px; text-align: left; color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif; text-transform: uppercase;
+      margin-bottom: 32px !important;
+      font-size: clamp(10px, 3vw, 13px); letter-spacing: .08em; line-height: 1.35;
+    }
+    .hero-copy > .location-control {
+      display: flex; justify-content: center; width: 100%; margin: 24px auto 0;
+    }
+    main[data-final-version="2.3"] .hero-copy > .hero-lede { margin-bottom: 0 !important; }
+    main[data-final-version="2.3"] .hero .hero-actions > :is(a.button.primary, a.resume-download) {
+      font-size: 10px !important;
+      font-weight: 800 !important;
+      letter-spacing: .06em !important;
+      line-height: 1.2 !important;
+    }
+    main[data-final-version="2.3"] .hero-copy > .location-control > .location-trigger {
+      flex: 0 1 auto;
+      width: fit-content !important;
+      min-width: 0 !important;
+      max-width: 100%;
+      padding-inline: 14px !important;
+    }
+    .hero-system > .system-availability:not(:has(.location-control)) { display: none !important; }
+    .system-availability > :is(.availability-status, .availability-divider, .work-modes, .incoming-status) {
+      display: none !important;
+    }
+  }
+  @media (max-width: 680px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+    main[data-final-version="2.3"] .executive-intro { animation-delay: .35s; }
+  }
+</style>
 </head>
 <body class="">
-<main data-portfolio-version="1.10" data-release-version="1.20" data-current-version="1.5" data-development-version="1.51" data-material-version="1.52" data-final-version="2.2">
+<main data-portfolio-version="1.10" data-release-version="1.20" data-current-version="1.5" data-development-version="1.51" data-material-version="1.52" data-final-version="2.3">
 <div class="executive-intro" aria-hidden="true">
 <div class="intro-lockup">
 <div class="intro-mark">
@@ -2130,6 +2179,11 @@ main[data-release-version="1.20"] .delivery-approach-grid summary h3 em,
 </header>
 <section class="hero" id="top">
 <div class="hero-copy">
+<p class="eyebrow mobile-incoming-role">
+  <span>Director of Project Management</span>
+  <span>American Veterinary Group</span>
+  <span>[Incoming]</span>
+</p>
 <h1>I turn complex work into <em>clear, governed delivery.</em>
 </h1>
 <p class="hero-lede">I build the governance, decision systems, and teams that shape strategy and turn it into clear plans, disciplined delivery, and measurable results.</p>
@@ -3575,7 +3629,7 @@ main[data-release-version="1.20"] .delivery-approach-grid summary h3 em,
 </section>
 <footer class="portfolio-footer">
 <span>© 2026 Brian Smith, MBA</span>
-<span class="portfolio-version">Version 2.2</span>
+<span class="portfolio-version">Version 2.3</span>
 </footer>
 <button type="button" class="scroll-top" aria-label="Return to top" aria-hidden="true" tabindex="-1">
 <span aria-hidden="true">↑</span>
@@ -3827,7 +3881,9 @@ main[data-release-version="1.20"] .delivery-approach-grid summary h3 em,
   if(locationControl)locationControl.parentNode?.insertBefore(locationControlHome,locationControl);
   const syncLocationControl=()=>{
     if(!locationControl||!heroActions)return;
-    if(window.matchMedia('(min-width:1051px)').matches){
+    if(heroLede && window.matchMedia('(max-width:680px) and (orientation:portrait)').matches){
+      if(heroLede.nextElementSibling!==locationControl)heroLede.after(locationControl);
+    }else if(window.matchMedia('(min-width:1051px)').matches){
       if(locationControl.parentElement!==heroActions)heroActions.appendChild(locationControl);
     }else if(locationControlHome.parentNode&&locationControl.parentElement!==locationControlHome.parentNode){
       locationControlHome.parentNode.insertBefore(locationControl,locationControlHome.nextSibling);
@@ -3835,6 +3891,7 @@ main[data-release-version="1.20"] .delivery-approach-grid summary h3 em,
   };
   syncLocationControl();
   window.addEventListener('resize',syncLocationControl,{passive:true});
+  window.addEventListener('orientationchange',syncLocationControl,{passive:true});
   const locationTrigger=locationControl?.querySelector('.location-trigger');
   const locationPopover=locationControl?.querySelector('.location-popover');
   const locationPopoverHome=document.createComment('location-popover-home');
